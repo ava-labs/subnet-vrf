@@ -90,16 +90,17 @@ contract VRFProxy is IVRFProxy, TeleporterRegistryOwnableApp {
         requesters[nonce] = msg.sender;
 
         // Submit the VRF request to the partner VRFProvider via Teleporter message.
-        _getTeleporterMessenger().sendCrossChainMessage(
-            TeleporterMessageInput({
-                destinationBlockchainID: vrfProviderBlockchainID,
-                destinationAddress: vrfProviderAddress,
-                feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
-                requiredGasLimit: VRF_REQUEST_REQUIRED_GAS,
-                allowedRelayerAddresses: new address[](0),
-                message: abi.encode(requestInfo)
-            })
-        );
+        _getTeleporterMessenger()
+            .sendCrossChainMessage(
+                TeleporterMessageInput({
+                    destinationBlockchainID: vrfProviderBlockchainID,
+                    destinationAddress: vrfProviderAddress,
+                    feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
+                    requiredGasLimit: VRF_REQUEST_REQUIRED_GAS,
+                    allowedRelayerAddresses: new address[](0),
+                    message: abi.encode(requestInfo)
+                })
+            );
 
         emit RandomWordsRequested({
             requestID: nonce,
