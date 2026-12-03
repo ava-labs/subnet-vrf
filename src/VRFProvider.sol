@@ -103,16 +103,17 @@ contract VRFProvider is IVRFProvider, VRFV2PlusWrapperConsumerBase, TeleporterRe
 
         InternalRequestInfo memory requestInfo = _requests[chainlinkVRFRequestID];
 
-        _getTeleporterMessenger().sendCrossChainMessage(
-            TeleporterMessageInput({
-                destinationBlockchainID: requestInfo.sourceBlockchainID,
-                destinationAddress: requestInfo.originSenderAddress,
-                feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
-                requiredGasLimit: requestInfo.messageCallbackGasLimit + TELEPORTER_RECEIVE_MESSAGE_GAS_OVERHEAD,
-                allowedRelayerAddresses: new address[](0),
-                message: abi.encode(response)
-            })
-        );
+        _getTeleporterMessenger()
+            .sendCrossChainMessage(
+                TeleporterMessageInput({
+                    destinationBlockchainID: requestInfo.sourceBlockchainID,
+                    destinationAddress: requestInfo.originSenderAddress,
+                    feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
+                    requiredGasLimit: requestInfo.messageCallbackGasLimit + TELEPORTER_RECEIVE_MESSAGE_GAS_OVERHEAD,
+                    allowedRelayerAddresses: new address[](0),
+                    message: abi.encode(response)
+                })
+            );
 
         delete cachedResponses[chainlinkVRFRequestID];
     }
@@ -149,16 +150,17 @@ contract VRFProvider is IVRFProvider, VRFV2PlusWrapperConsumerBase, TeleporterRe
             cachedResponses[chainlinkVRFRequestID] = response;
             emit ResponseCached(chainlinkVRFRequestID);
         } else {
-            _getTeleporterMessenger().sendCrossChainMessage(
-                TeleporterMessageInput({
-                    destinationBlockchainID: requestInfo.sourceBlockchainID,
-                    destinationAddress: requestInfo.originSenderAddress,
-                    feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
-                    requiredGasLimit: requestInfo.messageCallbackGasLimit + TELEPORTER_RECEIVE_MESSAGE_GAS_OVERHEAD,
-                    allowedRelayerAddresses: new address[](0),
-                    message: abi.encode(response)
-                })
-            );
+            _getTeleporterMessenger()
+                .sendCrossChainMessage(
+                    TeleporterMessageInput({
+                        destinationBlockchainID: requestInfo.sourceBlockchainID,
+                        destinationAddress: requestInfo.originSenderAddress,
+                        feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
+                        requiredGasLimit: requestInfo.messageCallbackGasLimit + TELEPORTER_RECEIVE_MESSAGE_GAS_OVERHEAD,
+                        allowedRelayerAddresses: new address[](0),
+                        message: abi.encode(response)
+                    })
+                );
         }
     }
 

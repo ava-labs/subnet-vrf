@@ -173,7 +173,8 @@ contract VRFProviderTest is Test {
                     destinationBlockchainID: MOCK_VRF_PROXY_BLOCKCHAIN_ID,
                     destinationAddress: MOCK_VRF_PROXY_ADDRESS,
                     feeInfo: TeleporterFeeInfo({feeTokenAddress: address(0), amount: 0}),
-                    requiredGasLimit: mockRequestInfo.callbackGasLimit + provider.TELEPORTER_RECEIVE_MESSAGE_GAS_OVERHEAD(),
+                    requiredGasLimit: mockRequestInfo.callbackGasLimit
+                        + provider.TELEPORTER_RECEIVE_MESSAGE_GAS_OVERHEAD(),
                     allowedRelayerAddresses: new address[](0),
                     message: abi.encode(expectedResponse)
                 })
@@ -232,7 +233,9 @@ contract VRFProviderTest is Test {
         uint256 requestPrice = uint256(5 * 1e18);
         vm.mockCall(
             MOCK_CHAINLINK_VRF_WRAPPER_ADDRESS,
-            abi.encodeWithSelector(IVRFV2PlusWrapper.calculateRequestPrice.selector, callbackGasLimit, request.numWords),
+            abi.encodeWithSelector(
+                IVRFV2PlusWrapper.calculateRequestPrice.selector, callbackGasLimit, request.numWords
+            ),
             abi.encode(requestPrice)
         );
         vm.mockCall(
