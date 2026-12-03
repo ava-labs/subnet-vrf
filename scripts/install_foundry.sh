@@ -13,4 +13,4 @@ export XDG_CONFIG_HOME=$HOME
 curl -L https://foundry.paradigm.xyz | bash
 
 export PATH=$PATH:$HOME/.foundry/bin:$HOME/.foundry:$HOME/.cargo/bin
-foundryup --version nightly
+foundryup --install nightly
